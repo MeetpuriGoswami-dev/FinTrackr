@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrackr</title>
+  <meta name="description" content="Privacy-first personal management dashboard. Tracks finances, tasks, goals and notes locally on your device." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script>
+    (function(){ try{
+      var s = JSON.parse(localStorage.getItem('settings')||'{}');
+      var mode = s.theme||'system';
+      var dark = mode==='dark' || (mode==='system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if(dark) document.documentElement.classList.add('dark');
+    }catch(e){} })();
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"><i data-lucide="sparkles"></i></div>
+        <div>
+          <div class="brand-title">FinTrackr</div>
+          <div class="brand-sub">Dashboard</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-section="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-section="finance"><i data-lucide="wallet"></i><span>Finance</span></button>
+        <button class="nav-item" data-section="tasks"><i data-lucide="square-check-big"></i><span>Tasks</span></button>
+        <button class="nav-item" data-section="goals"><i data-lucide="target"></i><span>Goals</span></button>
+        <button class="nav-item" data-section="notes"><i data-lucide="sticky-note"></i><span>Notes</span></button>
+      </nav>
+      <div class="nav-footer">
+        <button class="nav-item" data-section="settings"><i data-lucide="settings"></i><span>Settings</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <div class="topbar-spacer"></div>
+        <button class="search-btn" id="search-btn"><i data-lucide="search"></i><span>Search everything…</span></button>
+        <div class="quickadd">
+          <button class="btn btn-primary" id="quickadd-btn"><i data-lucide="plus"></i><span class="hide-sm">Add</span></button>
+          <div class="dropdown" id="quickadd-menu">
+            <div class="dropdown-label">Quick add</div>
+            <button data-quickadd="expense"><i data-lucide="wallet"></i> Add Expense</button>
+            <button data-quickadd="task"><i data-lucide="square-check-big"></i> Add Task</button>
+            <button data-quickadd="note"><i data-lucide="sticky-note"></i> Add Note</button>
+          </div>
+        </div>
+        <div class="quickadd">
+          <button class="icon-btn" id="theme-btn" aria-label="Theme"><i data-lucide="sun-moon"></i></button>
+          <div class="dropdown" id="theme-menu">
+            <div class="dropdown-label">Theme</div>
+            <button data-theme="light"><i data-lucide="sun"></i> Light</button>
+            <button data-theme="dark"><i data-lucide="moon"></i> Dark</button>
+            <button data-theme="system"><i data-lucide="monitor"></i> System</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="section-dashboard"></section>
+        <section class="page" id="section-finance"></section>
+        <section class="page" id="section-tasks"></section>
+        <section class="page" id="section-goals"></section>
+        <section class="page" id="section-notes"></section>
+        <section class="page" id="section-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals container -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <div id="search-modal" class="modal-overlay hidden">
+    <div class="modal modal-search">
+      <div class="search-input-wrap">
+        <i data-lucide="search"></i>
+        <input id="search-input" placeholder="Search transactions, tasks, notes, goals…" />
+        <button class="icon-btn" id="search-close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
